@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prvi projekat - Muzej</title>
+    <link rel="icon" type="image/png" href="./assets/ikonica.png" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="index.html">
+            <img
+              src="./assets/ikonica.png"
+              alt="Muzej"
+              width="30"
+              height="24"
+              class="d-inline-block align-text-top"
+            />
+            <span>Pocetna stranica</span>
+          </a>
+
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto gap-1">
+              <li class="nav-item dropdown">
+                <button
+                  class="btn btn-dark dropdown-toggle"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Odjeljenja
+                </button>
+                <ul
+                  class="dropdown-menu dropdown-menu dark"
+                  id="departmensDropdown"
+                ></ul>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input
+                class="form-control me-2"
+                type="text"
+                id="poljePretrage"
+                placeholder="Pretraga"
+                aria-label="Search"
+              />
+              <button
+                class="btn btn-outline-success"
+                type="submit"
+                id="buttonPretraga"
+              >
+                Pretraga
+              </button>
+            </form>
+          </div>
+        </div>
+      </nav>
+      <section class="hero">
+        <div class="hero-content text-center">
+          <h1>The Metropolitan Museum of Art</h1>
+          <p>Dobrodošli na stranicu muzeja!</p>
+        </div>
+      </section>
+    </header>
+    <main class="container py-5">
+      <h2>O muzeju</h2>
+      <p class="muzejOpis">
+        The Metropolitan Museum of Art's earliest roots date back to 1866 in
+        Paris, France, when a group of Americans agreed to create a "national
+        institution and gallery of art" to bring art and art education to the
+        American people. The lawyer John Jay, who proposed the idea, swiftly
+        moved forward with the project upon his return to the United States from
+        France. Under Jay's presidency, the Union League Club in New York
+        rallied civic leaders, businessmen, artists, art collectors, and
+        philanthropists to the cause. On April 13, 1870, The Metropolitan Museum
+        of Art was incorporated, opening to the public in the Dodworth Building
+        at 681 Fifth Avenue. On November 20 of that same year, the Museum
+        acquired its first object, a Roman sarcophagus. In 1871, 174 European
+        paintings, including works by Anthony van Dyck, Nicolas Poussin, and
+        Giovanni Battista Tiepolo, entered the collection.
+      </p>
+    </main>
+
+    <script type="module" src="./javascript/main.js"></script>
+  </body>
+</html>
