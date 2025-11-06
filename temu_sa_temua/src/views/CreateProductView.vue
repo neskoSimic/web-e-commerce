@@ -31,10 +31,13 @@ function ispisalertOtvoriProizvod() {
 </script>
 
 <template>
-  <section class="h-screen bg-gradient-to-r from-black to-blue-900 min-h-screen bg-gray-50 py-12">
+  <section class="min-h-[100svh] bg-gradient-to-r from-black to-blue-900">
     <div
-      class="max-w-2xl mx-auto bg-gradient-to-r from-black to-blue-900 text-white shadow-lg rounded-xl p-8"
+      class="min-h-[100svh] flex items-center justify-center px-4 py-8"
     >
+      <div class="w-full max-w-lg md:max-w-2xl bg-gradient-to-r from-black/40 to-blue-900/40
+
+                backdrop-blur rounded-2xl shadow-xl p-6 md:p-8 text-white">
       <h1 class="text-3xl font-bold text-center text-blue-700 mb-8">Kreiraj novi proizvod</h1>
 
       <form @submit.prevent="ispisalertOtvoriProizvod" class="space-y-6">
@@ -105,6 +108,7 @@ function ispisalertOtvoriProizvod() {
           </button>
         </div>
       </form>
+      </div>
     </div>
   </section>
 </template>
