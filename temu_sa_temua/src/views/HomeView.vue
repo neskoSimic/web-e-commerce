@@ -35,7 +35,7 @@
     </div>
   </section>
 
-  <section class="min-h-[100svh] bg-gradient-to-r from-black to-blue-900 py-16 min-[50vh]">
+  <section class="min-h-svh bg-linear-to-r from-black to-blue-900 py-16 min-[50vh]">
     <p class="max-w-3xl mx-auto px-6 text-white text-lg leading-relaxed">
       Ako su se i neki od nas do prije pola godine suzdržavali od online kupnje, pandemija ih je
       sigurno natjerala da zavire u web dućane. Video igre, bicikli, pretplate na streaming servise
@@ -71,7 +71,7 @@
     </p>
   </section>
   <section
-    class="min-h-[100svh] bg-gradient-to-r from-black to-blue-900 text-white py-16 min-[50vh] flex items-center"
+    class="min-h-svh bg-linear-to-r from-black to-blue-900 text-white py-16 min-[50vh] flex items-center"
   >
     <div class="container mx-auto text-center px-4">
       <h2 class="text-3xl font-bold mb-4">Zašto izabrati Temu sa Temua?</h2>

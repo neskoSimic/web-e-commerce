@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
 import HomeView from '../views/HomeView.vue'
 
 const router = createRouter({
@@ -12,32 +13,36 @@ const router = createRouter({
     {
       path: '/register',
       name: 'register',
+      meta: { guestOnly: true },
       component: () => import('../views/RegisterView.vue'),
     },
     {
       path: '/login',
       name: 'login',
+      meta: { guestOnly: true },
       component: () => import('../views/LoginView.vue'),
     },
     {
       path: '/create-product',
       name: 'create-product',
+      meta: { requiresAuth: true },
       component: () => import('../views/CreateProductView.vue'),
     },
     {
       path: '/products',
       name: 'products',
+
       component: () => import('../views/ProductsView.vue'),
     },
     {
-      path: '/product',
+      path: '/product/:id',
       name: 'product-details',
       component: () => import('../views/ProductView.vue'),
-      props: true,
     },
     {
       path: '/profile',
       name: 'my-profile',
+      meta: { requiresAuth: true },
       component: () => import('../views/MyProfileView.vue'),
     },
   ],
@@ -45,5 +50,19 @@ const router = createRouter({
     return { top: 0 }
   },
 })
+router.beforeEach((to, from, next) => {
+  const authStore = useAuthStore()
 
+  if (to.meta.requiresAuth && !authStore.isAuthenticated) {
+    next({ name: 'login', query: { redirect: to.fullPath } })
+    return
+  }
+
+  if (to.meta.guestOnly && authStore.isAuthenticated) {
+    next({ name: 'home' })
+    return
+  }
+
+  next()
+})
 export default router
