@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import EditProductComponent from '@/components/EditProductComponent.vue'
+import { getSocket } from '@/services/socket'
 import { useAuthStore } from '@/stores/auth'
 import { useToastStore } from '@/stores/toast'
 import { productSchema } from '@/validation'
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import type { z } from 'zod'
 
@@ -37,6 +38,28 @@ const route = useRoute()
 const toastStore = useToastStore()
 const authStore = useAuthStore()
 const router = useRouter()
+
+const socket = getSocket()
+
+const productId = computed(() => {
+  const id =
+    (route.params.id as string | undefined) || (route.params.productId as string | undefined)
+  return id ?? null
+}) /// SOCKETTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+const onProductUpdate = (payload: { product_id: string; quantity: number }) => {
+  if (!product.value) return
+  if (!productId.value) return
+
+  // update samo ako gledamo taj proizvod
+  if (payload.product_id === productId.value) {
+    product.value.quantity = payload.quantity
+
+    // ako je user izabrao preveliku količinu, spusti je
+    if (purchaseQuantity.value > payload.quantity) {
+      purchaseQuantity.value = Math.max(1, payload.quantity)
+    }
+  }
+}
 
 const product = ref<ProductDto | null>(null)
 const isLoading = ref(false)
@@ -77,7 +100,7 @@ const isBuyDisabled = computed(() => {
   if (isOutOfStock.value) return true
   if (purchaseQuantity.value == null) return true
   if (purchaseQuantity.value <= 0) return true
-  if (purchaseQuantity.value > product.value.quantity) return true // 👈 dodano
+  if (purchaseQuantity.value > product.value.quantity) return true
   return false
 })
 const isQuantityTooHigh = computed(() => {
@@ -110,7 +133,7 @@ const fetchProduct = async () => {
   try {
     isLoading.value = true
 
-    const response = await fetch(`https://temufromtemu-86jb.onrender.com/products/${productId}`)
+    const response = await fetch(`http://localhost:3001/products/${productId}`)
 
     if (!response.ok) {
       toastStore.show('Failed to load product details.', 'error')
@@ -170,7 +193,7 @@ const handleBuy = async () => {
     const userId = authStore.userId
     const productId = product.value.product_id
 
-    const response = await fetch('https://temufromtemu-86jb.onrender.com/orders/', {
+    const response = await fetch('http://localhost:3001/orders/', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -280,23 +303,20 @@ const saveChanges = async (payload: EditFormModel) => {
   try {
     isSavingEdit.value = true
 
-    const response = await fetch(
-      `https://temufromtemu-86jb.onrender.com/products/${product.value.product_id}`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: authStore.token ? `Bearer ${authStore.token}` : '',
-        },
-        body: JSON.stringify({
-          title,
-          description: description || undefined,
-          price,
-          quantity,
-          image_url: imageUrl,
-        }),
+    const response = await fetch(`http://localhost:3001/products/${product.value.product_id}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: authStore.token ? `Bearer ${authStore.token}` : '',
       },
-    )
+      body: JSON.stringify({
+        title,
+        description: description || undefined,
+        price,
+        quantity,
+        image_url: imageUrl,
+      }),
+    })
 
     let data: PatchProductError | null = null
 
@@ -351,6 +371,17 @@ const saveChanges = async (payload: EditFormModel) => {
 
 onMounted(() => {
   fetchProduct()
+  if (productId.value) {
+    socket?.emit('product:join', productId.value)
+  }
+
+  socket?.on('product:update', onProductUpdate)
+})
+onBeforeUnmount(() => {
+  if (productId.value) {
+    socket?.emit('product:leave', productId.value)
+  }
+  socket?.off('product:update', onProductUpdate)
 })
 </script>
 

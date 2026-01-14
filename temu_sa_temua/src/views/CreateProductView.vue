@@ -102,7 +102,7 @@ const handleSubmit = async () => {
 
     const imageUrl = product.value.image
 
-    const response = await fetch('https://temufromtemu-86jb.onrender.com/products/', {
+    const response = await fetch('http://localhost:3001/products/', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

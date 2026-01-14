@@ -1,3 +1,4 @@
+import { connectSocket } from '@/services/socket'
 import { defineStore } from 'pinia'
 
 interface AuthState {
@@ -36,7 +37,7 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async login(username: string, password: string) {
-      const response = await fetch('https://temufromtemu-86jb.onrender.com/auth/login', {
+      const response = await fetch('http://localhost:3001/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -56,6 +57,7 @@ export const useAuthStore = defineStore('auth', {
       this.userId = payload?.user_id ?? payload?.sub ?? null
 
       localStorage.setItem('token', data.token)
+      connectSocket(data.token)
       localStorage.setItem('username', username)
 
       if (this.userId) {
@@ -64,7 +66,7 @@ export const useAuthStore = defineStore('auth', {
     },
 
     async register(username: string, password: string, confirmPassword: string) {
-      const response = await fetch('https://temufromtemu-86jb.onrender.com/auth/register', {
+      const response = await fetch('http://localhost:3001/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),

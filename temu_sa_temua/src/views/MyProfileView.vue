@@ -30,7 +30,7 @@ const isLoading = ref(false)
 
 const totalPages = computed(() => Math.max(1, Math.ceil(total.value / pageSize)))
 
-const API_BASE_URL = 'https://temufromtemu-86jb.onrender.com'
+const API_BASE_URL = 'http://localhost:3001'
 
 async function fetchOrders(page = 1) {
   if (!authStore.userId) {

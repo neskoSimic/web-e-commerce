@@ -92,9 +92,7 @@ const fetchProducts = async (page: number) => {
       params.set('creator', creatorFilter.value)
     }
 
-    const response = await fetch(
-      `https://temufromtemu-86jb.onrender.com/products/?${params.toString()}`,
-    )
+    const response = await fetch(`http://localhost:3001/products/?${params.toString()}`)
 
     if (!response.ok) {
       toastStore.show('Failed to load products.', 'error')
@@ -189,23 +187,20 @@ const saveTitle = async (product: ProductDto) => {
   try {
     isSavingEdit.value = true
 
-    const response = await fetch(
-      `https://temufromtemu-86jb.onrender.com/products/${product.product_id}`,
-      {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: authStore.token ? `Bearer ${authStore.token}` : '',
-        },
-        body: JSON.stringify({
-          title: newTitle,
-          description: product.description,
-          price: product.price,
-          quantity: product.quantity,
-          image_url: product.image_url,
-        }),
+    const response = await fetch(`http://localhost:3001/products/${product.product_id}`, {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: authStore.token ? `Bearer ${authStore.token}` : '',
       },
-    )
+      body: JSON.stringify({
+        title: newTitle,
+        description: product.description,
+        price: product.price,
+        quantity: product.quantity,
+        image_url: product.image_url,
+      }),
+    })
 
     let data: ApiError | null = null
 
@@ -270,15 +265,12 @@ const confirmDelete = async (product: ProductDto) => {
   try {
     isDeletingId.value = product.product_id
 
-    const response = await fetch(
-      `https://temufromtemu-86jb.onrender.com/products/${product.product_id}`,
-      {
-        method: 'DELETE',
-        headers: {
-          Authorization: authStore.token ? `Bearer ${authStore.token}` : '',
-        },
+    const response = await fetch(`http://localhost:3001/products/${product.product_id}`, {
+      method: 'DELETE',
+      headers: {
+        Authorization: authStore.token ? `Bearer ${authStore.token}` : '',
       },
-    )
+    })
     let data: DeleteProductError | null = null
 
     try {
